@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "index.html").read_text()
-PROJECTS = ("theonboard", "tnkr", "java", "dentist", "lamoureux", "premierstriping", "buddy")
+PROJECTS = ("gamesilike", "theonboard", "tnkr", "java", "dentist", "lamoureux", "premierstriping", "buddy")
 
 
 class Page(HTMLParser):
@@ -45,8 +45,9 @@ PAGE.feed(HTML)
 
 
 class PortfolioTests(unittest.TestCase):
-    def test_user_descriptions_match_the_seven_projects_verbatim(self):
+    def test_user_descriptions_match_the_eight_projects_verbatim(self):
         expected = [
+            ("Games I Like", "i recreated the ps3 menu and filled it with games i like plus clips of me playing them"),
             ("The Onboard", "i like f1 so i pulled data from an api and found a track + car off sketch fab and recreated the lap in 3D with telemetry"),
             ("TNKR", "i though it’d be cool to take 3D models to another level and see them decoupled and be able to isolate and explain them"),
             ("Java Gym Reception System", "school made me do it but it taught me OOP fundamentals"),
@@ -77,7 +78,7 @@ class PortfolioTests(unittest.TestCase):
                 self.assertTrue((ROOT / url.lstrip("/")).is_file())
 
     def test_existing_autoplay_and_lazy_video_behavior_is_preserved(self):
-        self.assertEqual(len(PAGE.videos), 9)
+        self.assertEqual(len(PAGE.videos), 10)
         for video in PAGE.videos:
             attrs = video["attributes"]
             for flag in ("muted", "loop", "playsinline"):
@@ -90,7 +91,7 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("e.target.pause()", HTML)
 
     def test_mobile_and_desktop_use_distinct_native_sources(self):
-        for name, video in zip(PROJECTS, PAGE.videos[:7]):
+        for name, video in zip(PROJECTS, PAGE.videos[:8]):
             self.assertNotIn("src", video["attributes"])
             desktop, mobile = video["sources"]
             self.assertEqual(desktop, {

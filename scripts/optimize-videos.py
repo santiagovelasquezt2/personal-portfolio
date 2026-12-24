@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the seven mobile demos using Python 3 and an installed FFmpeg.
+"""Rebuild the eight mobile demos using Python 3 and an installed FFmpeg.
 
 Run from any directory: python3 scripts/optimize-videos.py
 Only assets/video/mobile/*.mp4 are replaced; desktop and portrait originals
@@ -20,7 +20,7 @@ from fractions import Fraction
 
 ROOT = Path(__file__).resolve().parents[1]
 VIDEO_DIR = ROOT / "assets" / "video"
-NAMES = ("theonboard", "tnkr", "java", "dentist", "lamoureux",
+NAMES = ("gamesilike", "theonboard", "tnkr", "java", "dentist", "lamoureux",
          "premierstriping", "buddy")
 CRF = 30
 PRESET = "slow"
